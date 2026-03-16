@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loja do TioSam</title>
+  <meta name="description" content="Marketplace de revendas Loja do TioSam" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="logo-ts.png" alt="Logo TS Loja do TioSam" class="brand-logo" />
+        <div>
+          <strong>Loja do TioSam</strong>
+          <span>Marketplace de revendas</span>
+        </div>
+      </a>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Buscar produto, categoria ou vendedor..." />
+      </div>
+
+      <div class="nav-actions">
+        <button id="favoritesBtn" class="ghost-btn">❤ Favoritos <span id="favoritesCount" class="badge-count">0</span></button>
+        <button id="loginBtn" class="primary-btn">Entrar</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Bem-vindo à Loja do TioSam</p>
+        <h1>Compre e anuncie produtos com visual profissional</h1>
+        <p class="hero-text">Agora com busca, favoritos, avaliações do vendedor, chat local, página detalhada de produto e layout responsivo para celular.</p>
+        <div class="hero-actions">
+          <button id="announceBtn" class="primary-btn">Publicar produto</button>
+          <button id="seeProductsBtn" class="secondary-btn">Ver anúncios</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="logo-ts.png" alt="Logo TS" />
+        
+      </div>
+    </div>
+  </section>
+
+  <main class="container layout">
+    <aside class="sidebar card">
+      <h3>Filtros</h3>
+      <label>
+        Categoria
+        <select id="categoryFilter">
+          <option value="">Todas</option>
+          <option value="Celulares">Celulares</option>
+          <option value="Acessórios">Acessórios</option>
+          <option value="Games">Games</option>
+          <option value="Informática">Informática</option>
+        </select>
+      </label>
+
+      <label>
+        Preço máximo
+        <input id="maxPriceFilter" type="number" min="0" step="0.01" placeholder="Ex: 1500" />
+      </label>
+
+      <label>
+        Ordenar
+        <select id="sortFilter">
+          <option value="recent">Mais recentes</option>
+          <option value="priceAsc">Menor preço</option>
+          <option value="priceDesc">Maior preço</option>
+          <option value="rating">Melhor vendedor</option>
+        </select>
+      </label>
+
+      <button id="clearFiltersBtn" class="secondary-btn full">Limpar filtros</button>
+
+      <div class="divider"></div>
+
+      <h3>Área do usuário</h3>
+      <div id="userBox" class="user-box">
+        <p>Entre para publicar, salvar favoritos e conversar com vendedores.</p>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="section-head">
+        <div>
+          <h2>Anúncios em destaque</h2>
+          <p id="resultsInfo">Carregando produtos...</p>
+        </div>
+        <button id="openMyProductsBtn" class="ghost-btn">Meus anúncios</button>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <section class="container lower-grid">
+    <section class="card panel" id="publishSection">
+      <div class="section-head">
+        <div>
+          <h2>Publicar produto</h2>
+          <p>Cadastre novos anúncios para sua loja.</p>
+        </div>
+      </div>
+      <form id="productForm" class="product-form">
+        <div class="form-grid">
+          <label>Título<input name="title" required maxlength="80" /></label>
+          <label>Categoria
+            <select name="category" required>
+              <option value="Celulares">Celulares</option>
+              <option value="Acessórios">Acessórios</option>
+              <option value="Games">Games</option>
+              <option value="Informática">Informática</option>
+            </select>
+          </label>
+          <label>Preço (R$)<input name="price" type="number" min="0" step="0.01" required /></label>
+          <label>Imagem (URL)<input name="image" type="url" placeholder="https://..." required /></label>
+          <label>Vendedor<input name="seller" required maxlength="40" /></label>
+          <label>Nota do vendedor (0 a 5)<input name="rating" type="number" min="0" max="5" step="0.1" required /></label>
+        </div>
+        <label>Descrição<textarea name="description" rows="5" required maxlength="400"></textarea></label>
+        <button type="submit" class="primary-btn">Salvar anúncio</button>
+      </form>
+    </section>
+
+    <section class="card panel" id="favoritesSection">
+      <div class="section-head">
+        <div>
+          <h2>Favoritos</h2>
+          <p>Produtos salvos pelo usuário.</p>
+        </div>
+      </div>
+      <div id="favoritesList" class="mini-list empty-state">Nenhum favorito ainda.</div>
+    </section>
+  </section>
+
+  <section class="container card panel" id="myProductsSection">
+    <div class="section-head">
+      <div>
+        <h2>Meus anúncios</h2>
+        <p>Edite ou exclua os produtos publicados por você.</p>
+      </div>
+    </div>
+    <div id="myProductsList" class="mini-list empty-state">Nenhum anúncio cadastrado pelo seu usuário.</div>
+  </section>
+
+  <div id="productModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close="modal"></div>
+    <div class="modal-card">
+      <button class="close-modal" data-close="modal">×</button>
+      <div id="productDetails"></div>
+    </div>
+  </div>
+
+  <div id="authModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close="auth"></div>
+    <div class="modal-card auth-card">
+      <button class="close-modal" data-close="auth">×</button>
+      <h2>Entrar na Loja do TioSam</h2>
+      <p class="auth-sub">Nesta versão demo, os botões simulam o login social.</p>
+      <div class="auth-actions-grid">
+        <button class="social google" data-provider="Google">Entrar com Google</button>
+        <button class="social facebook" data-provider="Facebook">Entrar com Facebook</button>
+        <button class="social email" data-provider="Email">Entrar com E-mail</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
